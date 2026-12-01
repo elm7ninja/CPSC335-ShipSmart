@@ -285,8 +285,50 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
-    raise NotImplementedError("Part 5: dp_select")
+    #raise NotImplementedError("Part 5: dp_select")
+    n = len(items)
 
+    # Create the dynamic programming table 
+    best = [[0] * (capacity + 1) for _ in range(n + 1)]
+
+    # FILL the table
+    for i in range(1, n + 1):
+
+        weight = items[i - 1]["weight"]
+        value = items[i - 1]["value"]
+
+        for c in range(capacity + 1):
+
+            # Option 1: Skip the current item
+            best[i][c] = best[i - 1][c]
+
+            # Option 2: Take the current item if it fits
+            if weight <= c:
+                take_value = best[i - 1][c - weight] + value
+
+                if take_value > best[i][c]:
+                    best[i][c] = take_value
+
+    chosen_ids = []
+    total_value = best[n][capacity]
+    total_weight = 0
+
+    # Backtrack to find the selected items
+    c = capacity
+
+    for i in range(n, 0, -1):
+        if best[i][c] != best[i - 1][c]:
+
+            item = items[i - 1]
+
+            chosen_ids.append(item["id"])
+            total_weight += item["weight"]
+            c -= item["weight"]
+
+    # Restore the original item order
+    chosen_ids.reverse()
+
+    return chosen_ids, total_value, total_weight
 
 # =====================================================================
 # PART 6 - Graphs                                           (Weeks 9-10)
