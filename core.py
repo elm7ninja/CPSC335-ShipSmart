@@ -47,7 +47,7 @@ def build_index(records, key):
     Target: expected O(n) time.
     """
     #raise NotImplementedError("Part 1: build_index")
-
+    #Big O = O(n)
     index = {}
     duplicates = []
 
