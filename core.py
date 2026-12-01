@@ -559,75 +559,31 @@ def tour_brute_force(start, stops, dist):
     (do not repeat start at the end). If stops is empty return ([start], 0).
     Target: O(n!) - only for about 9 stops or fewer.
     """
-    #raise NotImplementedError("Part 8: tour_brute_force")
 
-    cities = []
+    from itertools import permutations
 
-    for city in graph:
-        if city != start:
-            cities.append(city)
+    # Handle an empty list of stops
+    if not stops:
+        return ([start], 0)
 
     best_route = None
     best_cost = float("inf")
 
-    for perm in permutations(cities):
+    # Try every possible ordering of the stops
+    for perm in permutations(stops):
 
-        route = [start]
+        route = [start] + list(perm)
 
-        for city in perm:
-            route.append(city)
+        current_cost = tour_cost(route, dist)
 
-        route.append(start)
-
-        current_cost = route_cost(route, graph)
-
-        if current_cost < best_cost:
+        # Save the shortest route found
+        if best_route is None or current_cost < best_cost:
             best_cost = current_cost
             best_route = route
 
     return best_route, best_cost
 
-
-def tsp_nearest_neighbor(graph, start):
-
-    route = [start]
-
-    visited = []
-    visited.append(start)
-
-    current_city = start
-
-    while len(visited) < len(graph):
-
-        nearest_city = None
-        nearest_distance = float("inf")
-
-        for city in graph:
-
-            already_visited = False
-
-            for v in visited:
-                if city == v:
-                    already_visited = True
-
-            if already_visited == True:
-                continue
-
-            distance = graph[current_city][city]
-
-            if distance < nearest_distance:
-                nearest_distance = distance
-                nearest_city = city
-
-        route.append(nearest_city)
-        visited.append(nearest_city)
-        current_city = nearest_city
-
-    route.append(start)
-
-    total_cost = route_cost(route, graph)
-
-    return route, total_cost
+  
 def tour_heuristic(start, stops, dist):
     """FAST answer: nearest neighbor, then 2-opt improvement.
 
@@ -637,7 +593,62 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
-    raise NotImplementedError("Part 8: tour_heuristic")
+
+    # Handle an empty list of stops
+    if not stops:
+        return ([start], 0)
+
+    # Step 1: Nearest neighbor
+    route = [start]
+    remaining = list(stops)
+    current_city = start
+
+    while remaining:
+
+        nearest_index = 0
+        nearest_distance = dist[current_city][remaining[0]]
+
+        # Find the cloest unvisited stop
+        for i in range(1, len(remaining)):
+
+            distance = dist[current_city][remaining[i]]
+
+            if distance < nearest_distance:
+                nearest_distance = distance
+                nearest_index = i
+
+        nearest_city = remaining.pop(nearest_index)
+
+        route.append(nearest_city)
+        current_city = nearest_city
+
+    best_cost = tour_cost(route, dist)
+
+    # Step 2: Improve the route using 2-opt
+    improved = True
+
+    while improved:
+
+        improved = False
+
+        for i in range(1, len(route) - 1):
+
+            for j in range(i + 1, len(route)):
+
+                # Reverse a segment without moving the starting location
+                new_route = (
+                    route[:i] + route[i:j+1][::-1] + route[j+1:]
+                )
+
+                new_cost = tour_cost(new_route, dist)
+
+                # Keep the new route if it is shorter
+                if new_cost < best_cost:
+                    best_cost = new_cost
+                    route = new_route
+                    improved = True
+
+    return route, best_cost
 
 
 # =====================================================================
