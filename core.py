@@ -285,8 +285,59 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
-    raise NotImplementedError("Part 5: dp_select")
+    #raise NotImplementedError("Part 5: dp_select")
+    n = len(items)
 
+    best = []
+
+    # Create DP table
+    for i in range(n + 1):
+        row = []
+
+        for c in range(capacity + 1):
+            row.append(0)
+
+        best.append(row)
+
+    # Fill table
+    for i in range(1, n + 1):
+
+        weight = items[i - 1]["weight"]
+        value = items[i - 1]["value"]
+
+        for c in range(capacity + 1):
+
+            # Skip item
+            best[i][c] = best[i - 1][c]
+
+            # Take item if it fits
+            if weight <= c:
+
+                # TODO:
+                # calculate value if item is taken
+
+                # TODO:
+                # keep larger value
+
+                pass
+
+    chosen_ids = []
+    total_weight = 0
+
+    i = n
+    c = capacity
+
+    # Trace back through table
+    while i > 0:
+
+        # TODO:
+        # determine whether item was chosen
+
+        i = i - 1
+
+    total_value = best[n][capacity]
+
+    return chosen_ids, total_value, total_weight
 
 # =====================================================================
 # PART 6 - Graphs                                           (Weeks 9-10)
