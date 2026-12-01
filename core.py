@@ -76,7 +76,34 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 2: merge_sort")
+
+    # Base case
+    if len(items) <= 1:
+        return list(items)
+
+    # Divide the list into two halves
+    mid = len(items) // 2
+    left = merge_sort(items[:mid], key)
+    right = merge_sort(items[mid:], key)
+
+    # Merge the sorted halves
+    result = []
+    i = 0
+    j = 0
+
+    while i < len(left) and j < len(right):
+        if key(left[i]) <= key(right[j]):
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    # Add any remaining elements
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
@@ -88,7 +115,19 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    raise NotImplementedError("Part 2: lower_bound")
+
+    lo = 0
+    hi = len(sorted_items)
+
+    # Search by repeatedly dividing the range in half 
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if key(sorted_items[mid]) < target:
+            lo = mid + 1
+        else:
+            hi = mid
+
+    return lo
 
 
 # =====================================================================
