@@ -285,6 +285,7 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
+    #raise NotImplementedError("Part 5: dp_select")
     n = len(items)
 
     # Create the dynamic programming table 
@@ -328,7 +329,6 @@ def dp_select(items, capacity):
     chosen_ids.reverse()
 
     return chosen_ids, total_value, total_weight
-
 
 # =====================================================================
 # PART 6 - Graphs                                           (Weeks 9-10)
