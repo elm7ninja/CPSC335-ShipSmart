@@ -491,8 +491,56 @@ def kmp_search(text, pattern):
     2) scan the text once, never moving backwards in the text
     Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
     """
-    raise NotImplementedError("Part 7: kmp_search")
+    #raise NotImplementedError("Part 7: kmp_search")
+        # Empty pattern
+    if len(pattern) == 0:
+        return []
 
+    # Build failure table
+    fail = [0] * len(pattern)
+
+    j = 0
+
+    for i in range(1, len(pattern)):
+
+        # Move back until characters match
+        while j > 0 and pattern[i] != pattern[j]:
+            j = fail[j - 1]
+
+        # Matching character found
+        if pattern[i] == pattern[j]:
+            j += 1
+
+        fail[i] = j
+
+    matches = []
+
+    i = 0
+    j = 0
+
+    # Search through text
+    while i < len(text):
+
+        # Handle mismatch
+        while j > 0 and text[i] != pattern[j]:
+            j = fail[j - 1]
+
+        # Handle match
+        if text[i] == pattern[j]:
+            j += 1
+
+        # Complete match found
+        if j == len(pattern):
+
+            # Save match position
+            matches.append(i - len(pattern) + 1)
+
+            # Continue looking for overlapping matches
+            j = fail[j - 1]
+
+        i += 1
+
+    return matches
 
 # =====================================================================
 # PART 8 - An NP-hard problem: the shortest tour (TSP)          (Week 14)
