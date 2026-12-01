@@ -285,7 +285,49 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
-    raise NotImplementedError("Part 5: dp_select")
+    n = len(items)
+
+    # Create the dynamic programming table 
+    best = [[0] * (capacity + 1) for _ in range(n + 1)]
+
+    # FILL the table
+    for i in range(1, n + 1):
+
+        weight = items[i - 1]["weight"]
+        value = items[i - 1]["value"]
+
+        for c in range(capacity + 1):
+
+            # Option 1: Skip the current item
+            best[i][c] = best[i - 1][c]
+
+            # Option 2: Take the current item if it fits
+            if weight <= c:
+                take_value = best[i - 1][c - weight] + value
+
+                if take_value > best[i][c]:
+                    best[i][c] = take_value
+
+    chosen_ids = []
+    total_value = best[n][capacity]
+    total_weight = 0
+
+    # Backtrack to find the selected items
+    c = capacity
+
+    for i in range(n, 0, -1):
+        if best[i][c] != best[i - 1][c]:
+
+            item = items[i - 1]
+
+            chosen_ids.append(item["id"])
+            total_weight += item["weight"]
+            c -= item["weight"]
+
+    # Restore the original item order
+    chosen_ids.reverse()
+
+    return chosen_ids, total_value, total_weight
 
 
 # =====================================================================
@@ -301,7 +343,33 @@ def bfs_reachable(graph, start, blocked_edge=None):
     Return a dict  node -> number of hops from start  for every reachable node
     (start itself has 0). Use collections.deque as the queue. Target: O(V + E).
     """
-    raise NotImplementedError("Part 6: bfs_reachable")
+
+    from collections import deque
+
+    distances = {start: 0}
+    queue = deque([start])
+
+    while queue:
+        current = queue.popleft()
+
+        for neighbor, weight in graph.get(current, []):
+
+            # Skip blocked roads in both directions
+            if blocked_edge is not None:
+                u, v = blocked_edge
+
+                if (current == u and neighbor == v) or (
+                    current == v and neighbor == u
+                ):
+                    continue
+
+            
+            # Visit each node only once 
+            if neighbor not in distances:
+                distances[neighbor] = distances[current] + 1
+                queue.append(neighbor)
+
+    return distances
 
 
 def dijkstra(graph, start):
@@ -312,7 +380,34 @@ def dijkstra(graph, start):
       prev[node] : the node just before it on that path (prev[start] = None)
     Only reachable nodes appear in dist and prev. Target: O((V + E) log V).
     """
-    raise NotImplementedError("Part 6: dijkstra")
+
+    dist = {start: 0}
+    prev = {start: None}
+
+    heap = MinHeap()
+    heap.push(0, start)
+
+    while len(heap) > 0:
+
+        current_dist, current = heap.pop()
+
+        # ignore outdated heap entries
+        if current_dist > dist[current]:
+            continue
+
+        for neighbor, weight in graph.get(current, []):
+
+            new_dist = current_dist + weight
+
+            # update if a shorter path is found
+            if neighbor not in dist or new_dist < dist[neighbor]:
+
+                dist[neighbor] = new_dist
+                prev[neighbor] = current
+
+                heap.push(new_dist, neighbor)
+
+    return dist, prev
 
 
 def path_to(prev, target):
@@ -337,7 +432,50 @@ def mst_kruskal(nodes, edges):
     in different components. Return (tree_edges, total_cost), tree_edges as
     (u, v, cost) in the order added. Target: O(E log E).
     """
-    raise NotImplementedError("Part 6: mst_kruskal")
+
+    parent = {node: node for node in nodes}
+    rank = {node: 0 for node in nodes}
+
+    # Find the root using path compression 
+    def find(node):
+        if parent[node] != node:
+            parent[node] = find(parent[node])
+
+        return parent[node]
+
+    # Joins two components usinng union by rank
+    def union(u, v):
+        root_u = find(u)
+        root_v = find(v)
+
+        if root_u == root_v:
+            return False
+
+        if rank[root_u] < rank[root_v]:
+            parent[root_u] = root_v
+        elif rank[root_u] > rank[root_v]:
+            parent[root_v] = root_u
+        else:
+            parent[root_v] = root_u
+            rank[root_u] += 1
+
+        return True
+
+    # Sort edges by cost using Part 2
+    ordered_edges = merge_sort(edges, key=lambda x: x[2])
+
+    tree_edges = []
+    total_cost = 0
+
+    for u, v, cost in ordered_edges:
+        if union(u, v):
+            tree_edges.append((u, v, cost))
+            total_cost += cost
+
+        if len(tree_edges) == len(nodes) - 1:
+            break
+
+    return tree_edges, total_cost
 
 
 # =====================================================================
