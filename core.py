@@ -47,7 +47,7 @@ def build_index(records, key):
     Target: expected O(n) time.
     """
     #raise NotImplementedError("Part 1: build_index")
-
+    #Big O = O(n)
     index = {}
     duplicates = []
 
@@ -152,19 +152,71 @@ class MinHeap:
 
     def push(self, priority, item):
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+        #raise NotImplementedError("Part 3: MinHeap.push")
+        entry = (priority, self._count, item)
+        self._count += 1
+        self._a.append(entry)
 
+        i = len(self._a) - 1
+
+        # Bubble up until the heap property is restored 
+        while i > 0:
+            parent = (i - 1) // 2
+
+            if self._a[i][:2] <= self._a[parent][:2]:
+                self._a[i], self._a[parent] = (
+                    self._a[parent], self._a[i]
+                )
+                i = parent
+            else:
+                break
+            
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
-        raise NotImplementedError("Part 3: MinHeap.peek")
+        #raise NotImplementedError("Part 3: MinHeap.peek")
+        if not self._a:
+            raise IndexError("Heap is empty")
+
+        priority, counter, item = self._a[0]
+        return (priority, item)
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.pop")
+        #raise NotImplementedError("Part 3: MinHeap.pop")
+        if not self._a:
+            raise IndexError("Heap is empty")
 
+        priority, counter, item = self._a[0]
+        last = self._a.pop()
+
+        if self._a:
+            self._a[0] = last
+            i = 0
+            n = len(self._a)
+
+            # Bubble down until the heap property is restored
+            while True:
+                left = 2 * i + 1
+                right = 2 * i + 2
+                smallest = i
+
+                if left < n and self._a[left][:2] < self._a[smallest][:2]:
+                    smallest = left
+                if right < n and self._a[right][:2] < self._a[smallest][:2]:
+                    smallest = right
+
+                if smallest == i:
+                    break
+
+                self._a[i], self._a[smallest] = (
+                    self._a[smallest], self._a[i]
+                )
+                i = smallest
+
+        return (priority, item)
 
 # =====================================================================
 # PART 4 - Greedy                                               (Week 5)
@@ -182,7 +234,42 @@ def greedy_select(items, capacity):
     Return (chosen_ids, total_value, total_weight), chosen_ids in the order taken.
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 4: greedy_select")
+    #raise NotImplementedError("Part 4: greedy_select")
+        # Sort by value / weight ratio
+    ordered_items = None
+
+    # TODO:
+    # Use merge_sort()
+    # Highest ratio should come first
+
+    chosen_ids = []
+
+    total_value = 0
+    total_weight = 0
+
+    # Look at each item in greedy order
+    for item in ordered_items:
+
+        weight = item["weight"]
+        value = item["value"]
+
+        # Check whether item still fits
+        if total_weight + weight <= capacity:
+
+            # Take the item
+
+            # TODO:
+            # Save item id
+
+            # TODO:
+            # Update total_value
+
+            # TODO:
+            # Update total_weight
+
+            pass
+
+    return chosen_ids, total_value, total_weight
 
 
 # =====================================================================
