@@ -288,18 +288,10 @@ def dp_select(items, capacity):
     #raise NotImplementedError("Part 5: dp_select")
     n = len(items)
 
-    best = []
+    # Create the dynamic programming table 
+    best = [[0] * (capacity + 1) for _ in range(n + 1)]
 
-    # Create DP table
-    for i in range(n + 1):
-        row = []
-
-        for c in range(capacity + 1):
-            row.append(0)
-
-        best.append(row)
-
-    # Fill table
+    # FILL the table
     for i in range(1, n + 1):
 
         weight = items[i - 1]["weight"]
@@ -307,35 +299,34 @@ def dp_select(items, capacity):
 
         for c in range(capacity + 1):
 
-            # Skip item
+            # Option 1: Skip the current item
             best[i][c] = best[i - 1][c]
 
-            # Take item if it fits
+            # Option 2: Take the current item if it fits
             if weight <= c:
+                take_value = best[i - 1][c - weight] + value
 
-                # TODO:
-                # calculate value if item is taken
-
-                # TODO:
-                # keep larger value
-
-                pass
+                if take_value > best[i][c]:
+                    best[i][c] = take_value
 
     chosen_ids = []
+    total_value = best[n][capacity]
     total_weight = 0
 
-    i = n
+    # Backtrack to find the selected items
     c = capacity
 
-    # Trace back through table
-    while i > 0:
+    for i in range(n, 0, -1):
+        if best[i][c] != best[i - 1][c]:
 
-        # TODO:
-        # determine whether item was chosen
+            item = items[i - 1]
 
-        i = i - 1
+            chosen_ids.append(item["id"])
+            total_weight += item["weight"]
+            c -= item["weight"]
 
-    total_value = best[n][capacity]
+    # Restore the original item order
+    chosen_ids.reverse()
 
     return chosen_ids, total_value, total_weight
 
