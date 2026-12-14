@@ -1,36 +1,114 @@
 # ShipSmart
+### Logistics and Delivery Optimization Application
 
-Same-day delivery planner for a local fulfillment center
+A Python-based same-day delivery planning application designed
+to solve logistics, resource allocation, and transportation
+optimization challenges.
 
-CPSC 335 Algorithm Engineering - Final Project (pairs). All data is simulated for learning.
+California State University, Fullerton
+CPSC 335 — Algorithm Engineering | Fall 2026
 
-## Quick start
+## Project Overview
+
+ShipSmart demonstrates the practical application of algorithms
+to logistics and delivery planning through an interactive
+Streamlit interface.
+
+All data is simulated for educational purposes.
+
+## Key Features
+
+- Order indexing and searching
+- Sorting and order prioritization
+- Resource allocation
+- Network optimization
+- Delivery route planning
+- Interactive algorithm demonstrations
+- Algorithm performance and complexity analysis
+
+## Technology Stack
+
+| Category | Technology |
+|---|---|
+| Programming Language | Python |
+| User Interface | Streamlit |
+| Version Control | Git, GitHub |
+| Testing | Automated project self-checks |
+
+## My Contributions
+
+**John Lucas — Software Developer**
+
+- Implemented four of the eight algorithm components.
+- Developed merge sort functionality.
+- Implemented minimum spanning tree optimization.
+- Developed a brute-force traveling salesman algorithm.
+- Analyzed algorithm efficiency using Big-O notation.
+- Collaborated using GitHub branches and pull requests.
+- Contributed to project documentation and presentation.
+
+## Testing and Validation
+
+- All eight algorithm self-checks passed as a team.
+- Passed project implementation rules checks.
+- Validated algorithm functionality using simulated data.
+
+## Installation and Usage
+
+Clone the repository:
+
+```bash
+git clone https://github.com/elm7ninja/CPSC335-ShipSmart.git
+cd CPSC335-ShipSmart
 ```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
-streamlit run app.py          # the app opens in your browser
-python check_project.py       # which parts of core.py pass
-python main.py --demo         # every part, printed in the terminal
 ```
-On Mac use `pip3` / `python3`. If `streamlit` is "not found", use `python -m streamlit run app.py`.
 
-## What you write
-Only **core.py** (the 8 algorithm parts). Every tab of the app shows "Not implemented yet"
-until the function it needs works.
+Launch the interactive application:
 
-| File | What it is | Edit it? |
-|---|---|---|
-| core.py | The algorithm engine, Parts 1-8 | **Yes, this is your work** |
-| app.py | Streamlit app, one tab per part | Optional (improve the look) |
-| theme.py | This project's words, priority rule and data mapping | No |
-| glue.py | Small helpers that connect the data to core.py | No |
-| main.py | Terminal demo | No |
-| check_project.py, tests/ | Self-check and public tests | No |
-| data/ | Simulated data | No |
-| REPORT_TEMPLATE.md | Your report outline | Fill in, export as PDF |
+```bash
+streamlit run app.py
+```
 
-## Suggested split
-- Student A: Parts 1, 2, 3, 7  (data and text)
-- Student B: Parts 4, 5, 6     (decisions and routes)
-- Together: Part 8, the report, deployment and the presentation
+Run project validation:
 
-Write Part 2 (merge_sort) and Part 3 (MinHeap) early: other parts use them.
+```bash
+python check_project.py
+```
+
+Run the terminal demonstration:
+
+```bash
+python main.py --demo
+```
+
+## Project Structure
+
+| File | Purpose |
+|---|---|
+| core.py | Algorithm implementations |
+| app.py | Interactive Streamlit interface |
+| theme.py | Project configuration and data mapping |
+| glue.py | Application integration helpers |
+| main.py | Terminal demonstration |
+| check_project.py | Automated validation |
+| tests/ | Project tests |
+| data/ | Simulated logistics data |
+
+## Project Team
+
+- John Lucas
+- Jimmy To
+
+## Project Status
+
+Completed — December 2026
+
+## Connect
+
+[LinkedIn](https://www.linkedin.com/in/john-lucas-959096176/) |
+[GitHub](https://github.com/elm7ninja)
